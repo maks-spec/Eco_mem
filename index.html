@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Генератор экологических мемов онлайн | Создай свой мем легко</title>
+  <meta name="description" content="Создай свой экологический мем! Удобный генератор мемов с настройкой текста, цвета, шрифтов и расположения.">
+  <meta name="keywords" content="Экологический мем, создать мем, мем онлайн, meme ecology, мемы бесплатно">
+
+  <!-- Open Graph (для соцсетей) -->
+  <meta property="og:title" content="Экологические мемы онлайн">
+  <meta property="og:description" content="Создавай уникальные экологические мемы онлайн бесплатно и делись ими с друзьями.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="http://MaKsIm000.pythonanywhere.com/">
+  <meta property="og:image" content="http://MaKsIm000.pythonanywhere.com/static/img/logo.png">
+
+  <!-- Favicon -->
+  <link rel="icon" href="{{ url_for('static', filename='img/logo.png') }}" type="image/svg+xml">
+
+  <!-- Стили -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+<header class="header">
+  <img src="{{ url_for('static', filename='img/logo.png') }}" alt="Логотип генератора мемов" width="50" height="50">
+  <ul class="main-list">
+    <li class="list_item"><a href="/">Главная</a></li>
+    <li class="list_item"><a href="https://t.me/mem_generation" target="_blank">Telegram-канал</a></li>
+    <li class="list_item"><a href="{{ url_for('donate') }}" class="button">Поддержать проект</a></li>
+  </ul>
+</header>
+
+<div class="marquee-container">
+  <div class="marquee">
+    <span>{{ бегущая_строка }}</span>
+  </div>
+</div>
+
+<main class="container">
+  <div class="form-block">
+    <h1>Сгенерируй свой экологический мем!</h1>
+    <form method="POST" action="/" enctype="multipart/form-data" id="memeForm">
+      <ul class="form-list">
+        <li class="form-list_item">
+          <label for="file">Загрузите своё изображение</label>
+          <input type="file" name="image" id="file">
+        </li>
+
+        <li class="form-list_item">
+          <label for="textTop">Введите текст сверху</label>
+          <input class="input_text" type="text" name="textTop" value="{{ text_top or '' }}">
+        </li>
+
+        <li class="form-list_item">
+          <label for="textTop_x">Расположение текста сверху (по горизонтали)</label>
+          <input class="input_text" type="number" name="textTop_x" value="{{ text_top_x or 50 }}">
+        </li>
+
+        <li class="form-list_item">
+          <label for="textTop_y">Расположение текста сверху (по вертикали)</label>
+          <input class="input_text" type="number" name="textTop_y" value="{{ text_top_y or 50 }}">
+        </li>
+
+        <li class="form-list_item">
+          <label for="textBottom">Введите текст снизу</label>
+          <input class="input_text" type="text" name="textBottom" value="{{ text_bottom or '' }}">
+        </li>
+
+        <li class="form-list_item">
+          <label for="textBottom_x">Расположение текста снизу (по горизонтали)</label>
+          <input class="input_text" type="number" name="textBottom_x" value="{{ text_bottom_x or 50 }}">
+        </li>
+
+        <li class="form-list_item">
+          <label for="textBottom_y">Расположение текста снизу (по вертикали)</label>
+          <input class="input_text" type="number" name="textBottom_y" value="{{ text_bottom_y or 400 }}">
+        </li>
+
+        <li class="form-list_item">
+          <label for="font_size">Размер шрифта</label>
+          <input class="input_text" type="number" name="font_size" value="{{ font_size or 30 }}">
+        </li>
+
+        <li class="form-list_item">
+          <label for="color">Цвет текста</label>
+          <input type="color" name="color" id="color" value="{{ color or '#ffffff' }}">
+        </li>
+
+        <li class="form-list_item">
+          <label for="stroke_color">Цвет обводки текста</label>
+          <input type="color" name="stroke_color" id="stroke_color" value="{{ stroke_color or '#000000' }}">
+        </li>
+        <li class="form-list_item">
+          <button class="submit" type="submit">Создать мем</button>
+        </li>
+      </ul>
+    </form>
+  </div>
+
+  <div class="image-block">
+    {% if meme_url %}
+      <img src="{{ meme_url }}" alt="Сгенерированный мем" style="max-width:400px;">
+      <br>
+      <a href="{{ url_for('download_meme', filename=meme_filename) }}" class="btn btn-success">Скачать мем</a>
+    {% endif %}
+  </div>
+</main>
+</body>
+</html>

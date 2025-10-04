@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Поддержать проект</title>
+    <style>
+        body {
+            font-family: sans-serif;
+            line-height: 1.6;
+        }
+        .container {
+            max-width: 800px;
+            margin: 20px auto;
+            padding: 20px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+        .recs {
+            margin-bottom: 20px;
+        }
+        .rec-label {
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        .rec-value {
+            margin-bottom: 10px;
+            word-wrap: break-word;
+            cursor: pointer;
+        }
+        .rec-value:hover {
+            background-color: #f0f0f0;
+        }
+        .button {
+            background-color: #4CAF50;
+            border: none;
+            color: white;
+            padding: 10px 20px;
+            text-align: center;
+            text-decoration: none;
+            display: inline-block;
+            font-size: 16px;
+            margin: 4px 2px;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+        .copied-message {
+            color: green;
+            font-style: italic;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Поддержать проект</h1>
+        <p>Спасибо за интерес к моему проекту! Если вам нравится то, что я делаю, вы можете поддержать его, отправив донат на один из следующих реквизитов:</p>
+
+        <div class="recs">
+            <div class="rec-label">По номеру телефона :</div>
+            <div class="rec-value" onclick="copyToClipboard('Телефон:+79818076618, Банк:БСПБ, Имя:Максим.'); showCopiedMessage();">Телефон:+79818076618, Банк:БСПБ, Имя:Максим.<span class="copied-message" id="copied-card">Скопировано!</span></div>
+        </div>
+
+        <div class="recs">
+            <div class="rec-label">По номеру карты:</div>
+            <div class="rec-value" onclick="copyToClipboard('номер карты'); showCopiedMessage();">2200330589615788095<span class="copied-message" id="copied-wallet">Скопировано!</span></div>
+        </div>
+
+        <p>Ваша поддержка очень важна для меня и помогает развивать проект дальше!</p>
+
+    </div>
+
+    <script>
+        function copyToClipboard(text) {
+            navigator.clipboard.writeText(text).then(function() {
+                console.log('Текст успешно скопирован в буфер обмена');
+            }, function(err) {
+                console.error('Не удалось скопировать текст: ', err);
+            });
+        }
+
+        function showCopiedMessage() {
+            var message = document.getElementById("copied-card");
+            message.style.display = "inline";
+            setTimeout(function() {
+                message.style.display = "none";
+            }, 2000);
+        }
+    </script>
+</body>
+</html>
